@@ -1,10 +1,101 @@
-# WebMonitor
+# EyeSDK
 
-## Introduce
+一个面向 Browser 场景的前端监控 SDK，包含性能、异常、用户行为三类采集，并提供 React/Vue 的可选集成层。
 
-## Use
+## Packages
 
-## Update
+本仓库使用 pnpm workspace 的 monorepo 结构，各包独立发版：
+
+- eyesdk-core：平台无关能力（配置、缓存、工具、类型等）
+- eyesdk-platform-browser：Browser 平台采集与上报（performance / error / behavior / report）
+- eyesdk-integration-react：React 集成增强（ErrorBoundary 辅助上报）
+- eyesdk-integration-vue：Vue2 集成增强（Vue.config.errorHandler）
+
+## Features
+
+- 性能：资源加载耗时、FCP/FP、LCP、fetch/xhr 请求耗时
+- 异常：JS 运行时异常、Promise 异常、资源加载失败
+- 行为：点击、PV、路由变更（hashchange / popstate）
+- 上报：支持 sendBeacon / xhr / image（按配置选择）
+
+## Install
+
+```bash
+pnpm add eyesdk-platform-browser
+```
+
+如需框架增强能力：
+
+```bash
+pnpm add eyesdk-integration-react
+pnpm add eyesdk-integration-vue
+```
+
+## Usage
+
+### Browser
+
+```ts
+import { init } from "eyesdk-platform-browser";
+
+init({
+  url: "http://127.0.0.1:9800/reportData",
+  appId: "10000",
+  batchSize: 50
+});
+```
+
+### Vue2
+
+```ts
+import Vue from "vue";
+import EyeSdkVue from "eyesdk-integration-vue";
+
+Vue.use(EyeSdkVue, {
+  url: "http://127.0.0.1:9800/reportData",
+  appId: "10000",
+  batchSize: 50
+});
+```
+
+### React
+
+```ts
+import React from "react";
+import { setup, errorBoundary } from "eyesdk-integration-react";
+
+setup({
+  url: "http://127.0.0.1:9800/reportData",
+  appId: "10000",
+  batchSize: 50
+});
+
+export class MyErrorBoundary extends React.Component<React.PropsWithChildren> {
+  componentDidCatch(err: unknown, info: unknown) {
+    errorBoundary(err, info);
+  }
+
+  render() {
+    return this.props.children;
+  }
+}
+```
+
+## Local Demo Server
+
+本地接收上报的 demo 在 [examples/report-server](file:///d:/workspace/eyesdk/examples/report-server)：
+
+```bash
+pnpm --dir examples/report-server install
+pnpm --dir examples/report-server start
+```
+
+## Development
+
+```bash
+pnpm install
+pnpm -r build
+```
 
 ## TODO
 

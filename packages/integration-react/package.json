@@ -1,5 +1,5 @@
 {
-  "name": "eyesdk-integration-react",
+  "name": "quicktrace-integration-react",
   "version": "0.0.1",
   "type": "module",
   "sideEffects": false,
@@ -12,8 +12,8 @@
     }
   },
   "dependencies": {
-    "eyesdk-core": "workspace:^",
-    "eyesdk-platform-browser": "workspace:^"
+    "quicktrace-core": "workspace:^",
+    "quicktrace-platform-browser": "workspace:^"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

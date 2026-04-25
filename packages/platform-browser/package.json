@@ -1,5 +1,5 @@
 {
-  "name": "eyesdk-platform-browser",
+  "name": "quicktrace-platform-browser",
   "version": "0.0.1",
   "type": "module",
   "sideEffects": false,
@@ -12,7 +12,7 @@
     }
   },
   "dependencies": {
-    "eyesdk-core": "workspace:^"
+    "quicktrace-core": "workspace:^"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

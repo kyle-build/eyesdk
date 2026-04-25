@@ -1,4 +1,4 @@
-import { generateUniqueId } from "eyesdk-core";
+import { generateUniqueId } from "quicktrace-core";
 import { lazyReportBatch } from "../request/report.js";
 
 export default function pageChange(): void {
@@ -40,4 +40,3 @@ export default function pageChange(): void {
     true
   );
 }
-

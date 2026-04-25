@@ -1,4 +1,4 @@
-# EyeSDK
+# QuickTrace
 
 一个面向 Browser 场景的前端监控 SDK，包含性能、异常、用户行为三类采集，并提供 React/Vue 的可选集成层。
 
@@ -6,10 +6,10 @@
 
 本仓库使用 pnpm workspace 的 monorepo 结构，各包独立发版：
 
-- eyesdk-core：平台无关能力（配置、缓存、工具、类型等）
-- eyesdk-platform-browser：Browser 平台采集与上报（performance / error / behavior / report）
-- eyesdk-integration-react：React 集成增强（ErrorBoundary 辅助上报）
-- eyesdk-integration-vue：Vue2 集成增强（Vue.config.errorHandler）
+- quicktrace-core：平台无关能力（配置、缓存、工具、类型等）
+- quicktrace-platform-browser：Browser 平台采集与上报（performance / error / behavior / report）
+- quicktrace-integration-react：React 集成增强（ErrorBoundary 辅助上报）
+- quicktrace-integration-vue：Vue2 集成增强（Vue.config.errorHandler）
 
 ## Features
 
@@ -21,14 +21,14 @@
 ## Install
 
 ```bash
-pnpm add eyesdk-platform-browser
+pnpm add quicktrace-platform-browser
 ```
 
 如需框架增强能力：
 
 ```bash
-pnpm add eyesdk-integration-react
-pnpm add eyesdk-integration-vue
+pnpm add quicktrace-integration-react
+pnpm add quicktrace-integration-vue
 ```
 
 ## Usage
@@ -36,7 +36,7 @@ pnpm add eyesdk-integration-vue
 ### Browser
 
 ```ts
-import { init } from "eyesdk-platform-browser";
+import { init } from "quicktrace-platform-browser";
 
 init({
   url: "http://127.0.0.1:9800/reportData",
@@ -49,9 +49,9 @@ init({
 
 ```ts
 import Vue from "vue";
-import EyeSdkVue from "eyesdk-integration-vue";
+import QuickTraceVue from "quicktrace-integration-vue";
 
-Vue.use(EyeSdkVue, {
+Vue.use(QuickTraceVue, {
   url: "http://127.0.0.1:9800/reportData",
   appId: "10000",
   batchSize: 50
@@ -62,7 +62,7 @@ Vue.use(EyeSdkVue, {
 
 ```ts
 import React from "react";
-import { setup, errorBoundary } from "eyesdk-integration-react";
+import { setup, errorBoundary } from "quicktrace-integration-react";
 
 setup({
   url: "http://127.0.0.1:9800/reportData",
@@ -83,7 +83,7 @@ export class MyErrorBoundary extends React.Component<React.PropsWithChildren> {
 
 ## Local Demo Server
 
-本地接收上报的 demo 在 [examples/report-server](file:///d:/workspace/eyesdk/examples/report-server)：
+本地接收上报的 demo 在 examples/report-server：
 
 ```bash
 pnpm --dir examples/report-server install

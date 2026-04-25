@@ -1,4 +1,4 @@
-import { addCache, clearCache, config, generateUniqueId, getCache } from "eyesdk-core";
+import { addCache, clearCache, config, generateUniqueId, getCache } from "quicktrace-core";
 
 const originalOpen = XMLHttpRequest.prototype.open;
 const originalSend = XMLHttpRequest.prototype.send;

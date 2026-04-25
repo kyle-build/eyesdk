@@ -1,4 +1,4 @@
-export type EyeSdkConfig = {
+export type QuickTraceConfig = {
   url?: string;
   projectName?: string;
   appId?: string;
@@ -7,18 +7,18 @@ export type EyeSdkConfig = {
   batchSize?: number;
 };
 
-const config: Required<EyeSdkConfig> = {
+const config: Required<QuickTraceConfig> = {
   url: "",
-  projectName: "eyesdk",
+  projectName: "quicktrace",
   appId: "123456",
   userId: "123456",
   isImageUpload: false,
   batchSize: 5
 };
 
-export function setConfig(options: EyeSdkConfig = {}): void {
+export function setConfig(options: QuickTraceConfig = {}): void {
   for (const key in config) {
-    const value = options[key as keyof EyeSdkConfig];
+    const value = options[key as keyof QuickTraceConfig];
     if (value !== undefined) {
       (config as any)[key] = value;
     }
@@ -26,4 +26,3 @@ export function setConfig(options: EyeSdkConfig = {}): void {
 }
 
 export default config;
-

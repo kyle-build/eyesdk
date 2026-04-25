@@ -1,9 +1,9 @@
-import { type EyeSdkConfig } from "eyesdk-core";
-import { init, lazyReportBatch } from "eyesdk-platform-browser";
+import { type QuickTraceConfig } from "quicktrace-core";
+import { init, lazyReportBatch } from "quicktrace-platform-browser";
 
 let isInstalled = false;
 
-export function install(Vue: any, options: EyeSdkConfig = {}): void {
+export function install(Vue: any, options: QuickTraceConfig = {}): void {
   if (isInstalled) return;
   isInstalled = true;
 
@@ -31,4 +31,3 @@ export function install(Vue: any, options: EyeSdkConfig = {}): void {
 export default {
   install
 };
-

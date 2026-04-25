@@ -1,4 +1,4 @@
-import { type ClickReport } from "eyesdk-core";
+import { type ClickReport } from "quicktrace-core";
 import { lazyReportBatch } from "../request/report.js";
 
 let isInit = false;
@@ -32,4 +32,3 @@ export default function onClick(): void {
     });
   });
 }
-

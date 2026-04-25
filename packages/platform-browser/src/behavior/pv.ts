@@ -1,4 +1,4 @@
-import { generateUniqueId } from "eyesdk-core";
+import { generateUniqueId } from "quicktrace-core";
 import { lazyReportBatch } from "../request/report.js";
 
 export default function pv(): void {
@@ -12,4 +12,3 @@ export default function pv(): void {
   };
   lazyReportBatch(reportData);
 }
-

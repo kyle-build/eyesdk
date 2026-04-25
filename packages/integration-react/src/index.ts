@@ -1,9 +1,9 @@
-import { type EyeSdkConfig } from "eyesdk-core";
-import { init, lazyReportBatch } from "eyesdk-platform-browser";
+import { type QuickTraceConfig } from "quicktrace-core";
+import { init, lazyReportBatch } from "quicktrace-platform-browser";
 
 let isInitialized = false;
 
-export function setup(options: EyeSdkConfig = {}): void {
+export function setup(options: QuickTraceConfig = {}): void {
   if (isInitialized) return;
   isInitialized = true;
   init(options);
@@ -25,4 +25,3 @@ export default {
   setup,
   errorBoundary
 };
-

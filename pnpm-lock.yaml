@@ -70,25 +70,25 @@ importers:
 
   packages/integration-react:
     dependencies:
-      eyesdk-core:
+      quicktrace-core:
         specifier: workspace:^
         version: link:../core
-      eyesdk-platform-browser:
+      quicktrace-platform-browser:
         specifier: workspace:^
         version: link:../platform-browser
 
   packages/integration-vue:
     dependencies:
-      eyesdk-core:
+      quicktrace-core:
         specifier: workspace:^
         version: link:../core
-      eyesdk-platform-browser:
+      quicktrace-platform-browser:
         specifier: workspace:^
         version: link:../platform-browser
 
   packages/platform-browser:
     dependencies:
-      eyesdk-core:
+      quicktrace-core:
         specifier: workspace:^
         version: link:../core
 

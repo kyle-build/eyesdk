@@ -18,6 +18,10 @@
 - 行为：点击、PV、路由变更（hashchange / popstate）
 - 上报：支持 sendBeacon / xhr / image（按配置选择）
 
+## Docs
+
+新人接手与设计沉淀文档在 [.docs/README.md](./.docs/README.md)。
+
 ## Install
 
 ```bash
